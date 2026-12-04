@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ayos</title>
+    <style>
+        :root {
+            color-scheme: dark;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(145deg, #25183e, #150d26);
+            color: #f7f3ff;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            user-select: none;
+            overflow: hidden;
+        }
+
+        .titlebar {
+            font-weight: 700;
+            font-size: larger;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #473270;
+            border-bottom: 1px solid rgba(184, 160, 232, 0.25);
+            color: #f7f3ff;
+        }
+
+        .container {
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin: auto 0;
+        }
+
+        .timer-box {
+            display: none;
+            text-align: center;
+            padding: 14px 12px;
+            border-radius: 12px;
+            background: rgba(140, 120, 184, 0.16);
+            border: 1px solid rgba(184, 160, 232, 0.3);
+        }
+
+        .timer-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #c8bae6;
+            margin-bottom: 4px;
+        }
+
+        .timer-display {
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-variant-numeric: tabular-nums;
+            color: rgba(247, 243, 255, 0.35);
+            transition: color 0.25s ease, text-shadow 0.25s ease;
+        }
+
+        .timer-display.activo {
+            color: #ff94c2;
+            text-shadow: 0 0 14px rgba(255, 148, 194, 0.5);
+        }
+
+        .timer-display.mensaje {
+            font-size: 17px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            color: #fce694;
+        }
+
+        input,
+        button {
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        input {
+            background: rgba(140, 120, 184, 0.14);
+            border: 1px solid rgba(184, 160, 232, 0.3);
+            color: #f7f3ff;
+            outline: none;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        input:focus {
+            border-color: #ff94c2;
+            background: rgba(140, 120, 184, 0.22);
+        }
+
+        input:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        button {
+            border: none;
+            font-weight: 600;
+        }
+
+        button.primary {
+            background: #e2699c;
+            color: #ffffff;
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.2s, opacity 0.2s;
+        }
+
+        button.primary:hover:not(:disabled) {
+            background: #ee7ead;
+            transform: translateY(-1px);
+        }
+
+        button.secondary {
+            background: rgba(140, 120, 184, 0.24);
+            color: #e5dcf7;
+            cursor: pointer;
+            transition: background 0.2s, opacity 0.2s;
+        }
+
+        button.secondary:hover:not(:disabled) {
+            background: rgba(140, 120, 184, 0.38);
+        }
+
+        button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        #estado {
+            margin: 0;
+            font-size: 13px;
+            text-align: center;
+            color: #fce694;
+            min-height: 18px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="titlebar pywebview-drag-region">
+        <span>Sleep Timer</span>
+        <span style="cursor:pointer" onclick="pywebview.api.cerrar_app()">✕</span>
+    </div>
+
+    <div class="container">
+        <div id="timer-box" class="timer-box">
+            <div id="timer-label" class="timer-label">Tiempo restante</div>
+            <div id="contador" class="timer-display">00:00:00</div>
+        </div>
+
+        <input type="number" id="minutos" value="30" min="1" placeholder="Minutos">
+        <button id="btn-programar" class="primary" type="button" onclick="iniciar()">Programar apagado</button>
+        <button id="btn-cancelar" class="secondary" type="button" onclick="cancelar()" disabled>Cancelar</button>
+        <p id="estado"></p>
+    </div>
+
+    <script>
+        const inputMinutos = document.getElementById('minutos');
+        const btnProgramar = document.getElementById('btn-programar');
+        const btnCancelar = document.getElementById('btn-cancelar');
+        const estadoEl = document.getElementById('estado');
+        const contadorEl = document.getElementById('contador');
+        const timerBox = document.getElementById('timer-box');
+        const timerLabel = document.getElementById('timer-label');
+
+        let intervaloTimer = null;
+        let timeoutOcultar = null;
+        let tiempoObjetivo = null;
+
+        function formatearTiempo(totalSegundos) {
+            const hrs = Math.floor(totalSegundos / 3600);
+            const mins = Math.floor((totalSegundos % 3600) / 60);
+            const secs = totalSegundos % 60;
+            return [hrs, mins, secs]
+                .map(v => String(v).padStart(2, '0'))
+                .join(':');
+        }
+
+        function actualizarVistaTimer() {
+            const restanteMs = tiempoObjetivo - Date.now();
+            if (restanteMs <= 0) {
+                contadorEl.innerText = '00:00:00';
+                clearInterval(intervaloTimer);
+                intervaloTimer = null;
+                return;
+            }
+            const segundosRestantes = Math.ceil(restanteMs / 1000);
+            contadorEl.innerText = formatearTiempo(segundosRestantes);
+        }
+
+        function ocultarTimerBox() {
+            if (intervaloTimer) {
+                clearInterval(intervaloTimer);
+                intervaloTimer = null;
+            }
+            if (timeoutOcultar) {
+                clearTimeout(timeoutOcultar);
+                timeoutOcultar = null;
+            }
+            tiempoObjetivo = null;
+            timerBox.style.display = 'none';
+            timerLabel.style.display = 'block';
+            contadorEl.classList.remove('activo', 'mensaje');
+            contadorEl.innerText = '00:00:00';
+        }
+
+        function iniciarContador(segundos) {
+            ocultarTimerBox();
+            timerBox.style.display = 'block';
+            timerLabel.style.display = 'block';
+            tiempoObjetivo = Date.now() + (segundos * 1000);
+            contadorEl.classList.add('activo');
+            actualizarVistaTimer();
+            intervaloTimer = setInterval(actualizarVistaTimer, 250);
+        }
+
+        function mostrarMensajeCancelado(mensaje) {
+            ocultarTimerBox();
+            timerBox.style.display = 'block';
+            timerLabel.style.display = 'none';
+            contadorEl.classList.add('mensaje');
+            contadorEl.innerText = mensaje;
+
+            timeoutOcultar = setTimeout(() => {
+                ocultarTimerBox();
+            }, 7000);
+        }
+
+        function sincronizarControles(activo) {
+            btnCancelar.disabled = !activo;
+            btnProgramar.disabled = activo;
+            inputMinutos.disabled = activo;
+        }
+
+        async function iniciar() {
+            const mins = inputMinutos.value;
+            const res = await window.pywebview.api.programar_apagado(mins);
+            estadoEl.innerText = res.mensaje;
+            sincronizarControles(res.activo);
+
+            if (res.activo && res.segundos > 0) {
+                iniciarContador(res.segundos);
+            }
+        }
+
+        async function cancelar() {
+            const res = await window.pywebview.api.cancelar_apago();
+            sincronizarControles(res.activo);
+
+            if (!res.activo) {
+                estadoEl.innerText = '';
+                mostrarMensajeCancelado(res.mensaje);
+            } else {
+                estadoEl.innerText = res.mensaje;
+            }
+        }
+    </script>
+</body>
+
+</html>
