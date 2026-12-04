@@ -1,0 +1,299 @@
+:root {
+    color-scheme: dark;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(145deg, #25183e, #150d26);
+    color: #f7f3ff;
+    user-select: none;
+    overflow: hidden;
+}
+
+.titlebar {
+    font-weight: 700;
+    font-size: larger;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #473270;
+    border-bottom: 1px solid rgba(184, 160, 232, 0.25);
+    color: #f7f3ff;
+}
+
+.titlebar-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.title-btn {
+    background: transparent;
+    color: #f7f3ff;
+    border: none;
+    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.title-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.title-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.title-btn.close-btn:hover {
+    background: rgba(226, 105, 156, 0.45);
+}
+
+.container {
+    position: relative;
+    padding: 18px 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn-restaurar {
+    display: none;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 10;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid rgba(184, 160, 232, 0.35);
+    border-radius: 7px;
+    background: rgba(71, 50, 112, 0.85);
+    color: #f7f3ff;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.btn-restaurar:hover {
+    background: #e2699c;
+    transform: scale(1.05);
+}
+
+.timer-img {
+    display: block;
+    width: 135px;
+    height: 135px;
+    object-fit: contain;
+    margin: 0 auto 2px;
+}
+
+.panel-activo {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.timer-box {
+    text-align: center;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(140, 120, 184, 0.16);
+    border: 1px solid rgba(184, 160, 232, 0.3);
+}
+
+.timer-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #c8bae6;
+    margin-bottom: 4px;
+}
+
+.timer-display {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-variant-numeric: tabular-nums;
+    color: rgba(247, 243, 255, 0.35);
+    transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.timer-display.activo {
+    color: #ff94c2;
+    text-shadow: 0 0 14px rgba(255, 148, 194, 0.5);
+}
+
+.timer-display.mensaje {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    color: #fce694;
+}
+
+input,
+button.primary,
+button.secondary {
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+input {
+    background: rgba(140, 120, 184, 0.14);
+    border: 1px solid rgba(184, 160, 232, 0.3);
+    color: #f7f3ff;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+input:focus {
+    border-color: #ff94c2;
+    background: rgba(140, 120, 184, 0.22);
+}
+
+input:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+button.primary,
+button.secondary {
+    border: none;
+    font-weight: 600;
+}
+
+button.primary {
+    background: #e2699c;
+    color: #ffffff;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.2s, opacity 0.2s;
+}
+
+button.primary:hover:not(:disabled) {
+    background: #ee7ead;
+    transform: translateY(-1px);
+}
+
+button.secondary {
+    background: rgba(140, 120, 184, 0.24);
+    color: #e5dcf7;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
+}
+
+button.secondary:hover:not(:disabled) {
+    background: rgba(140, 120, 184, 0.38);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#estado {
+    margin: 0;
+    font-size: 13px;
+    text-align: center;
+    color: #fce694;
+    min-height: 18px;
+}
+
+/* === MODO POP-UP FLOTANTE HORIZONTAL === */
+body.modo-flotante {
+    display: block;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, #2d1d4b 0%, #170f2b 100%);
+    border: 1px solid rgba(255, 148, 194, 0.38);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    box-sizing: border-box;
+}
+
+body.modo-flotante .titlebar,
+body.modo-flotante #img-timer-stop,
+body.modo-flotante #timer-label,
+body.modo-flotante #minutos,
+body.modo-flotante #btn-programar,
+body.modo-flotante #btn-cancelar,
+body.modo-flotante #estado {
+    display: none !important;
+}
+
+/* Margen prudente alrededor del contenido y distribución en fila */
+body.modo-flotante .container {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+    height: auto;
+    padding: 8px 10px;
+    gap: 8px;
+}
+
+/* 1° y 2° de izquierda a derecha: Imagen + Conteo */
+body.modo-flotante #panel-activo {
+    order: 1;
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    cursor: grab;
+}
+
+body.modo-flotante #img-timer-active {
+    display: block !important;
+    width: 42px;
+    height: 42px;
+    margin: 0;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 6px rgba(255, 148, 194, 0.35));
+}
+
+body.modo-flotante .timer-box {
+    height: 36px;
+    box-sizing: border-box;
+    padding: 0 10px;
+    border-radius: 10px;
+    background: rgba(16, 10, 30, 0.55);
+    border: 1px solid rgba(255, 148, 194, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.modo-flotante .timer-display {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    color: #ff94c2;
+    text-shadow: 0 0 10px rgba(255, 148, 194, 0.45);
+}
+
+/* 3° de izquierda a derecha (primero desde la derecha): Botón restaurar */
+body.modo-flotante .btn-restaurar {
+    order: 2;
+    display: flex;
+    position: static;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: rgba(140, 120, 184, 0.22);
+    border: 1px solid rgba(184, 160, 232, 0.3);
+}
