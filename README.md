@@ -1,6 +1,4 @@
-# <img height="40" alt="icono" src="https://github.com/user-attachments/assets/69bed7e1-f968-44ed-975b-e4bdde8d2de0" />
-
- Ayos — Sleep Timer para Windows
+ <img height="40" alt="icono" src="https://github.com/user-attachments/assets/69bed7e1-f968-44ed-975b-e4bdde8d2de0" /> # Ayos — Sleep Timer para Windows
 
 Aplicación de escritorio ligera y portable para programar el apagado automático de una laptop o PC en Windows, desarrollada con **Python**, **PyWebView** e interfaz personalizada en **HTML, CSS y JavaScript**.
 
