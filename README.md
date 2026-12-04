@@ -1,5 +1,7 @@
 # 🌙 Ayos — Sleep Timer para Windows
 
+<img width="1438" height="1300" alt="icono" src="https://github.com/user-attachments/assets/19a07035-793e-49bd-85d6-21ffcd972910" />
+
 Aplicación de escritorio ligera y portable para programar el apagado automático de una laptop o PC en Windows, desarrollada con **Python**, **PyWebView** e interfaz personalizada en **HTML, CSS y JavaScript**.
 
 ---
@@ -10,7 +12,10 @@ Aplicación de escritorio ligera y portable para programar el apagado automátic
 
 | Vista inicial | Temporizador activo | Apagado cancelado |
 | :---: | :---: | :---: |
-| ![Vista inicial](screenshots/vista-inicial.png) | ![Temporizador activo](screenshots/temporizador-activo.png) | ![Apagado cancelado](screenshots/apagado-cancelado.png) |
+| ![Vista inicial](<img width="432" height="527" alt="view-1" src="https://github.com/user-attachments/assets/79ec2fed-9fe0-4537-a63e-ede1b67ab3ff" />
+) | ![Temporizador activo](<img width="432" height="527" alt="view-2" src="https://github.com/user-attachments/assets/1e71cf92-cfcd-457b-b158-43c491366540" />
+) | ![Apagado cancelado](<img width="432" height="527" alt="view-3" src="https://github.com/user-attachments/assets/2ddc6493-deb7-4162-ae3a-b25373a5f31c" />
+) |
 | Selección de minutos con el contador oculto y botón de cancelar deshabilitado. | Cuenta regresiva `HH:MM:SS` en tiempo real y controles bloqueados mientras corre el timer. | Confirmación visual que reemplaza al reloj y desaparece tras 7 segundos. |
 
 ---
