@@ -12,9 +12,7 @@ Aplicación de escritorio ligera y portable para programar el apagado automátic
 
 | Vista inicial | Temporizador activo | Apagado cancelado |
 | :---: | :---: | :---: |
-| <img width="432" height="527" alt="view-1" src="https://github.com/user-attachments/assets/79ec2fed-9fe0-4537-a63e-ede1b67ab3ff" /> | <img width="432" height="527" alt="view-2" src="https://github.com/user-attachments/assets/1e71cf92-cfcd-457b-b158-43c491366540" />
-| <img width="432" height="527" alt="view-3" src="https://github.com/user-attachments/assets/2ddc6493-deb7-4162-ae3a-b25373a5f31c" />
- |
+| <img width="432" height="527" alt="view-1" src="https://github.com/user-attachments/assets/79ec2fed-9fe0-4537-a63e-ede1b67ab3ff" /> | <img width="432" height="527" alt="view-2" src="https://github.com/user-attachments/assets/1e71cf92-cfcd-457b-b158-43c491366540" /> | <img width="432" height="527" alt="view-3" src="https://github.com/user-attachments/assets/2ddc6493-deb7-4162-ae3a-b25373a5f31c" />|
 | Selección de minutos con el contador oculto y botón de cancelar deshabilitado. | Cuenta regresiva `HH:MM:SS` en tiempo real y controles bloqueados mientras corre el timer. | Confirmación visual que reemplaza al reloj y desaparece tras 7 segundos. |
 
 ---
